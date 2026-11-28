@@ -64,7 +64,7 @@ def init_db():
     );
     """)
     username = os.environ.get("ADMIN_USERNAME", "busagwa")
-    password = os.environ.get("ADMIN_PASSWORD", "change-this-admin-password")
+    password = os.environ.get("ADMIN_PASSWORD", "112233")
     existing = con.execute("SELECT id FROM admins WHERE username=?", (username,)).fetchone()
     if not existing:
         con.execute("INSERT INTO admins(username,password_hash) VALUES(?,?)",
