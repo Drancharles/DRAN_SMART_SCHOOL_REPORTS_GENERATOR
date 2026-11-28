@@ -10,10 +10,6 @@ APP_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("DATABASE", os.path.join(APP_DIR, "busagwa_reports.db"))
 
 app = Flask(__name__)
-with app.app_context():
-    try:
-        init_db()
-    except:
         pass
 app.secret_key = os.environ.get("SECRET_KEY", "development-only-change-me")
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
@@ -381,7 +377,8 @@ def grading_page():
         return redirect(url_for("grading_page"))
     con.close()
     return render_template("grading.html", levels=levels)
-
+    with app.app_context():
+    init_db()
 if __name__ == "__main__":
     init_db()
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
