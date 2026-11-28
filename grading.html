@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<section class="formcard wide"><h1>Assessment / Grading Settings</h1><p class="muted">Enter one band per line using: minimum percentage | grade | achievement descriptor. These are school-configurable settings, not official default national rules.</p><form method="post"><label>School level<select name="level">{% for l in levels %}<option>{{ l }}</option>{% endfor %}</select></label><label>Grading bands<textarea name="bands" rows="7">80 | A | Exceptional
+70 | B | Outstanding
+60 | C | Satisfactory
+50 | D | Basic
+0 | E | Elementary</textarea></label><button class="btn">Save bands for selected level</button></form><p class="muted">For nursery, use descriptive competency observations rather than treating percentage grades as a universal nursery standard.</p></section>{% endblock %}

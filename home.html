@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><p class="eyebrow">MULTI-SCHOOL ACADEMIC REPORTING</p><h1>One platform.<br>Every school. Its own identity.</h1><p>Manage student assessments and produce school-branded report cards for nursery, primary and secondary levels.</p>
+<div class="actions"><a class="btn" href="{{ url_for('school_login') }}">School Login</a><a class="btn secondary" href="{{ url_for('admin_login') }}">Super Admin</a></div></section>
+<div class="grid"><article class="panel"><h3>School portal</h3><p>Use the access code, username and password issued by BUSAGWA.</p></article><article class="panel"><h3>Super administrator</h3><p>Register schools, issue access codes and activate or suspend accounts.</p></article><article class="panel"><h3>Curriculum-aware</h3><p>Different levels and configurable assessment bands. Verify official grading rules before publishing results.</p></article></div>{% endblock %}
